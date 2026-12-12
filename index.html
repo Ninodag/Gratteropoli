@@ -562,7 +562,9 @@ const IMG = {"corner_via": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2
     // Server TURN (consigliato): senza TURN due dispositivi su reti diverse (4G, wifi diversi) o dietro certi router non riescono a collegarsi.
     // Registrati gratis su https://www.metered.ca/tools/openrelay/ (20 GB/mese gratuiti) e incolla qui le credenziali, ad esempio:
     //   { urls: ['turn:standard.relay.metered.ca:80', 'turn:standard.relay.metered.ca:443', 'turns:standard.relay.metered.ca:443?transport=tcp'], username: 'TUO_USERNAME', credential: 'TUA_PASSWORD' }
-    const TURN_SERVERS = [];
+    const TURN_SERVERS = [
+  { urls: ['turn:standard.relay.metered.ca:80', 'turn:standard.relay.metered.ca:443', 'turns:standard.relay.metered.ca:443?transport=tcp'], username: '000ed26370b49e4527f00e55', credential: 'wP9m7WlfRaW79NDt' }
+];
     const STUN_SERVERS = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }, { urls: 'stun:stun.cloudflare.com:3478' }];
     const iceValidi = (lista) => { try { const pc = new RTCPeerConnection({ iceServers: lista }); pc.close(); return true; } catch (e) { return false; } };
     const ICE_FINALI = (TURN_SERVERS.length && iceValidi(STUN_SERVERS.concat(TURN_SERVERS))) ? STUN_SERVERS.concat(TURN_SERVERS) : STUN_SERVERS;   // TURN scritto male: si ignora
